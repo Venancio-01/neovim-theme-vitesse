@@ -59,31 +59,32 @@ function M.shade(color, value, base)
 end
 
 function M.resolve_style(config, category, defaults)
-  defaults = defaults or {}
-  local s = config.styles and config.styles[category]
-  if s then
-    local italic = s.italic
-    if italic == nil then
-      italic = config.italics and config.italics[category]
-    end
-    local bold = s.bold
-    if bold == nil then
-      bold = defaults.bold
-    end
-    return {
-      italic = italic and not config.no_italic or false,
-      bold = bold and not config.no_bold or false,
-      underline = s.underline and not config.no_underline or false,
-      undercurl = s.undercurl and not config.no_undercurl or false,
-    }
+  local style = vim.tbl_extend(
+    'force',
+    defaults or {},
+    config.styles and config.styles[category] or {}
+  )
+  if style.italic == nil then
+    style.italic = config.italics and config.italics[category]
   end
-  return {
-    italic = config.italics
-        and config.italics[category]
-        and not config.no_italic
-      or false,
-    bold = defaults.bold and not config.no_bold or false,
+  return style
+end
+
+function M.apply_global_styles(groups, config)
+  local disabled = {
+    italic = config.no_italic,
+    bold = config.no_bold,
+    underline = config.no_underline,
+    undercurl = config.no_undercurl,
   }
+  for _, parameters in pairs(groups) do
+    for attribute, is_disabled in pairs(disabled) do
+      if is_disabled then
+        parameters[attribute] = false
+      end
+    end
+  end
+  return groups
 end
 
 function M.lighten(color, amount)

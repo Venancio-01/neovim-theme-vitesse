@@ -58,7 +58,10 @@ function M.highlights(c, config, utils)
       local ratio = type(config.dim_inactive) == 'number'
           and config.dim_inactive
         or 0.5
-      return { fg = utils.shade(c.mainText, ratio), bg = bg }
+      return {
+        fg = utils.mix(c.mainText, c.editorBackground, 1 - ratio),
+        bg = bg,
+      }
     end)(),
     Pmenu = { link = 'NormalFloat' },
     PmenuSel = { bg = c.menuOptionBackground },

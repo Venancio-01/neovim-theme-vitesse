@@ -32,70 +32,40 @@ function M.get_path()
   return cache_dir
 end
 
+local function serialize(value)
+  if type(value) ~= 'table' then
+    return type(value) .. ':' .. tostring(value)
+  end
+
+  local keys = {}
+  for key in pairs(value) do
+    table.insert(keys, key)
+  end
+  table.sort(keys)
+
+  local parts = {}
+  for _, key in ipairs(keys) do
+    table.insert(parts, serialize(key) .. '=' .. serialize(value[key]))
+  end
+  return '{' .. table.concat(parts, ',') .. '}'
+end
+
 function M.get_key(config)
-  local parts = {
-    config.theme or 'auto',
-    vim.g.vitesse_theme or '',
-    vim.o.background,
-    tostring(config.transparent),
-    tostring(config.dim_inactive),
-    tostring(config.no_italic),
-    tostring(config.no_bold),
-    tostring(config.no_underline),
-    tostring(config.no_undercurl),
+  local raw = serialize {
+    theme = config.theme or 'auto',
+    selected_theme = vim.g.vitesse_theme,
+    background = vim.o.background,
+    transparent = config.transparent,
+    dim_inactive = config.dim_inactive,
+    no_italic = config.no_italic,
+    no_bold = config.no_bold,
+    no_underline = config.no_underline,
+    no_undercurl = config.no_undercurl,
+    italics = config.italics,
+    styles = config.styles,
+    integrations = config.integrations,
+    source_digest = source_digest,
   }
-  -- include italics sub-keys
-  if config.italics then
-    for _, k in ipairs {
-      'comments',
-      'keywords',
-      'functions',
-      'strings',
-      'variables',
-    } do
-      table.insert(parts, tostring(config.italics[k]))
-    end
-  end
-  -- include styles sub-keys
-  local style_keys = {
-    'comments',
-    'keywords',
-    'functions',
-    'strings',
-    'variables',
-    'numbers',
-    'booleans',
-    'types',
-    'operators',
-    'properties',
-  }
-  if config.styles then
-    for _, k in ipairs(style_keys) do
-      local s = config.styles[k]
-      if s then
-        table.insert(
-          parts,
-          k .. ':' .. tostring(s.italic) .. ':' .. tostring(s.bold)
-        )
-      end
-    end
-  end
-  -- include integrations
-  if config.integrations then
-    local int_keys = {}
-    for k in pairs(config.integrations) do
-      table.insert(int_keys, k)
-    end
-    table.sort(int_keys)
-    for _, k in ipairs(int_keys) do
-      table.insert(
-        parts,
-        'int:' .. k .. ':' .. tostring(config.integrations[k])
-      )
-    end
-  end
-  table.insert(parts, 'src:' .. source_digest)
-  local raw = table.concat(parts, '|')
   -- simple hash
   local hash = 0
   for i = 1, #raw do
@@ -138,9 +108,7 @@ function M.save(key, groups)
     for k, v in pairs(params) do
       if type(v) == 'string' then
         table.insert(parts, k .. ' = ' .. string.format('%q', v))
-      elseif type(v) == 'boolean' then
-        table.insert(parts, k .. ' = ' .. tostring(v))
-      elseif type(v) == 'number' then
+      elseif type(v) == 'boolean' or type(v) == 'number' then
         table.insert(parts, k .. ' = ' .. tostring(v))
       end
     end

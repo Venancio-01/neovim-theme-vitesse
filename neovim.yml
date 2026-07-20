@@ -4,10 +4,11 @@ globals:
   vim:
     any: true
   assert:
-    args:
-      - type: bool
-      - type: string
-        required: false
+    any: true
+  "assert.*":
+    any: true
+  "assert.*.*":
+    any: true
   describe:
     args:
       - type: string

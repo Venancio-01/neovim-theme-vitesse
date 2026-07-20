@@ -1,6 +1,10 @@
 local M = {}
 
 function M.highlights(c, config, utils)
+  local type_style = utils.resolve_style(config, 'types')
+  local property_style = utils.resolve_style(config, 'properties')
+  local variable_style = utils.resolve_style(config, 'variables')
+
   return {
     ['@text'] = { fg = c.mainText },
     ['@markup.strong'] = { link = 'Bold' },
@@ -34,9 +38,18 @@ function M.highlights(c, config, utils)
     ['@punctuation.terminator.statement'] = { link = 'Delimiter' },
     ['@punctuation.special'] = { fg = c.syntaxError },
     ['@punctuation.separator.keyvalue'] = { fg = c.syntaxError },
-    ['@diff.plus'] = { bg = utils.mix(c.successText, c.editorBackground, 0.15), fg = c.successText },
-    ['@diff.minus'] = { bg = utils.mix(c.syntaxError, c.editorBackground, 0.15), fg = c.syntaxError },
-    ['@diff.delta'] = { bg = utils.mix(c.syntaxFunction, c.editorBackground, 0.10), fg = c.syntaxFunction },
+    ['@diff.plus'] = {
+      bg = utils.mix(c.successText, c.editorBackground, 0.15),
+      fg = c.successText,
+    },
+    ['@diff.minus'] = {
+      bg = utils.mix(c.syntaxError, c.editorBackground, 0.15),
+      fg = c.syntaxError,
+    },
+    ['@diff.delta'] = {
+      bg = utils.mix(c.syntaxFunction, c.editorBackground, 0.10),
+      fg = c.syntaxFunction,
+    },
     ['@constant'] = { link = 'Constant' },
     ['@constant.builtin'] = { fg = c.syntaxBuiltin },
     ['@constant.macro'] = { link = 'Keyword' },
@@ -46,34 +59,65 @@ function M.highlights(c, config, utils)
     ['@string.regexp'] = { fg = c.syntaxRegex },
     ['@number'] = { link = 'Number' },
     ['@boolean'] = { link = 'Boolean' },
-    ['@function'] = {
-      link = 'Function',
-      italic = utils.resolve_style(config, 'functions').italic,
-    },
+    ['@function'] = { link = 'Function' },
     ['@function.call'] = { link = 'Function' },
     ['@function.builtin'] = { link = 'Function' },
     ['@parameter'] = { link = 'Parameter' },
     ['@method'] = { link = 'Function' },
-    ['@field'] = { fg = c.syntaxProperty },
-    ['@property'] = { fg = c.syntaxProperty },
-    ['@constructor'] = { fg = c.syntaxType },
+    ['@field'] = vim.tbl_extend(
+      'force',
+      { fg = c.syntaxProperty },
+      property_style
+    ),
+    ['@property'] = vim.tbl_extend(
+      'force',
+      { fg = c.syntaxProperty },
+      property_style
+    ),
+    ['@constructor'] = vim.tbl_extend(
+      'force',
+      { fg = c.syntaxType },
+      type_style
+    ),
     ['@label'] = { link = 'Label' },
     ['@operator'] = { link = 'Operator' },
     ['@exception'] = { link = 'Exception' },
-    ['@variable'] = {
-      fg = c.syntaxVariable,
-      italic = utils.resolve_style(config, 'variables').italic,
-    },
-    ['@variable.builtin'] = { fg = c.syntaxVariable },
-    ['@variable.member'] = { fg = c.mainText },
-    ['@variable.parameter'] = {
-      fg = c.mainText,
-      italic = utils.resolve_style(config, 'variables').italic,
-    },
+    ['@variable'] = vim.tbl_extend(
+      'force',
+      { fg = c.syntaxVariable },
+      variable_style
+    ),
+    ['@variable.builtin'] = vim.tbl_extend(
+      'force',
+      { fg = c.syntaxVariable },
+      variable_style
+    ),
+    ['@variable.member'] = vim.tbl_extend(
+      'force',
+      { fg = c.mainText },
+      variable_style
+    ),
+    ['@variable.parameter'] = vim.tbl_extend(
+      'force',
+      { fg = c.mainText },
+      variable_style
+    ),
     ['@type'] = { link = 'Type' },
-    ['@type.definition'] = { fg = c.syntaxType },
-    ['@type.builtin'] = { fg = c.syntaxBuiltin },
-    ['@type.qualifier'] = { fg = c.syntaxFunction },
+    ['@type.definition'] = vim.tbl_extend(
+      'force',
+      { fg = c.syntaxType },
+      type_style
+    ),
+    ['@type.builtin'] = vim.tbl_extend(
+      'force',
+      { fg = c.syntaxBuiltin },
+      type_style
+    ),
+    ['@type.qualifier'] = vim.tbl_extend(
+      'force',
+      { fg = c.syntaxFunction },
+      type_style
+    ),
     ['@keyword'] = { link = 'Keyword' },
     ['@keyword.import'] = { link = '@keyword' },
     ['@keyword.debug'] = { link = '@debug' },

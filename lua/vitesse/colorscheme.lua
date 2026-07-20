@@ -222,6 +222,7 @@ end
 function colorscheme.refresh()
   local variant = resolve_theme()
   colorscheme.variant = variant
+  vim.o.background = variant:match '^light' and 'light' or 'dark'
   local palette = vim.deepcopy(palettes[variant])
 
   if config.on_colors then

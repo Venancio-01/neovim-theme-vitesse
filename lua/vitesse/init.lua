@@ -141,7 +141,7 @@ local function compute_groups()
     end
   end
 
-  return groups
+  return utils.apply_global_styles(groups, config)
 end
 
 local function apply_groups(groups)
@@ -188,6 +188,13 @@ function theme.setup(values)
   local merged = deep_copy(config.defaults)
   merged = deep_merge(merged, values or {})
 
+  if type(merged.dim_inactive) == 'number' then
+    assert(
+      merged.dim_inactive >= 0 and merged.dim_inactive <= 1,
+      'dim_inactive must be between 0 and 1'
+    )
+  end
+
   -- normalize italics -> styles (single source of truth)
   if merged.italics then
     for _, k in ipairs {
@@ -229,14 +236,15 @@ function theme.setup(values)
 
   theme.bufferline = { highlights = {} }
   theme.bufferline.highlights = bufferline.highlights(config)
+  utils.apply_global_styles(theme.bufferline.highlights, config)
 end
 
 function theme.colorscheme(opts)
   opts = opts or {}
   local v = vim.version()
-  if v.major == 0 and v.minor < 8 then
+  if v.major == 0 and v.minor < 9 then
     vim.notify(
-      'Neovim 0.8+ is required for vitesse colorscheme',
+      'Neovim 0.9+ is required for vitesse colorscheme',
       vim.log.levels.ERROR,
       { title = 'vitesse' }
     )

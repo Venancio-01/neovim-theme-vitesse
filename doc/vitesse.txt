@@ -17,7 +17,8 @@ CONTENTS                                                      *vitesse-contents*
 Vitesse is a pure Lua Neovim colorscheme implementing the Vitesse palette
 (green/teal-accented). It is a port of antfu/vscode-theme-vitesse.
 
-Four variants are available: `dark`, `dark-soft`, `light`, `light-soft`.
+Five variants are available: `dark`, `dark-soft`, `black`, `light`,
+`light-soft`.
 
 The theme provides 400+ highlight groups covering core Neovim UI, Treesitter,
 LSP semantic tokens, and diagnostics. It includes 24+ plugin integrations,
@@ -27,14 +28,14 @@ extensions for 15 languages.
 ==============================================================================
 2. Requirements                                          *vitesse-requirements*
 
-- Neovim 0.8+
+- Neovim 0.9+
 
 ==============================================================================
 3. Installation                                          *vitesse-installation*
 
 With lazy.nvim: >lua
   {
-    'vitesse/vitesse.nvim',
+    'qshan-li/neovim-theme-vitesse',
     lazy = false,
     priority = 1000,
     config = function()
@@ -48,7 +49,7 @@ With lazy.nvim: >lua
 
 With packer.nvim: >lua
   use {
-    'vitesse/vitesse.nvim',
+    'qshan-li/neovim-theme-vitesse',
     config = function()
       require('vitesse').setup({})
       vim.cmd.colorscheme 'vitesse'
@@ -62,22 +63,24 @@ With packer.nvim: >lua
 Configure via `require('vitesse').setup(values)`. All keys are optional.
 
   `theme`             string    `'auto'`        Theme variant.
-                              `'dark'` / `'dark-soft'` / `'light'` / `'light-soft'`
+                              `'dark'` / `'dark-soft'` / `'black'`
+                              `'light'` / `'light-soft'`
                               `'auto'` follows `vim.o.background`.
 
   `transparent`       boolean   `false`         Use transparent background.
 
-  `dim_inactive`      boolean   `false`         Dim non-active windows.
+  `dim_inactive`      bool|num  `false`         Dim non-active windows.
+                              A number from 0 to 1 controls dim strength.
 
   `terminal_colors`   boolean   `true`          Set terminal colors.
 
-  `no_italic`         boolean   `false`         Disable all italics.
+  `no_italic`         boolean   `false`         Disable generated italics.
 
-  `no_bold`           boolean   `false`         Disable all bold.
+  `no_bold`           boolean   `false`         Disable generated bold styles.
 
-  `no_underline`      boolean   `false`         Disable all underlines.
+  `no_underline`      boolean   `false`         Disable generated underlines.
 
-  `no_undercurl`      boolean   `false`         Disable all undercurls.
+  `no_undercurl`      boolean   `false`         Disable generated undercurls.
 
   `italics`           table     (see below)     Control italic usage.
     `.comments`       boolean   `true`
@@ -88,8 +91,8 @@ Configure via `require('vitesse').setup(values)`. All keys are optional.
     `.bufferline`     boolean   `false`
 
   `styles`            table     (see below)     Per-category style control.
-    `.comments`       table     `{ italic = true }`
-    `.keywords`       table     `{ italic = true }`
+    `.comments`       table     `{}`
+    `.keywords`       table     `{}`
     `.functions`      table     `{}`
     `.strings`        table     `{}`
     `.variables`      table     `{}`
@@ -98,6 +101,10 @@ Configure via `require('vitesse').setup(values)`. All keys are optional.
     `.types`          table     `{}`
     `.operators`      table     `{}`
     `.properties`     table     `{}`
+
+  Style entries accept Neovim highlight attributes. Explicit `styles` values
+  override `italics`. `overrides` and `on_highlights` run last and may
+  intentionally re-enable globally disabled styles.
 
   `on_colors`         function  `nil`           Callback to modify palette.
                               Receives palette table, modify in-place.
@@ -156,7 +163,7 @@ to `'vitesse'`.
 ==============================================================================
 5. Palette                                                    *vitesse-palette*
 
-Each variant defines these 30 semantic color keys:
+Each variant defines these 31 semantic color keys:
 
   `editorBackground`           Editor background
   `sidebarBackground`          Sidebar background

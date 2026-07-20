@@ -4,17 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Pure Lua Neovim colorscheme plugin implementing the Vitesse palette (green/teal-accented). Four variants: `dark`, `dark-soft`, `light`, `light-soft`. No build step — Neovim loads the Lua files directly via `rtp`.
+Pure Lua Neovim colorscheme plugin implementing the Vitesse palette (green/teal-accented). Five variants: `dark`, `dark-soft`, `black`, `light`, `light-soft`. Requires Neovim 0.9+. No build step — Neovim loads the Lua files directly via `rtp`.
 
 This is a Neovim port of [antfu/vscode-theme-vitesse](https://github.com/antfu/vscode-theme-vitesse).
 
 ## Development
 
-No build, test, or lint commands beyond formatting. The dev environment uses direnv + Nix:
+The dev environment uses direnv + Nix:
 
 - Enter the project directory (direnv activates automatically)
-- Open Neovim — the root `init.lua` bootstraps lazy.nvim and loads the theme for live testing
-- Format Lua with **StyLua**: `stylua .` (config in `.stylua.toml`: 80-col, 2-space indent, single quotes)
+- Run `nvim -u init.lua` — the root config bootstraps lazy.nvim and loads the theme for live testing
+- Check formatting with `stylua --check .`
+- Run static analysis with `selene .`
 
 ## Architecture
 
@@ -22,11 +23,11 @@ No build, test, or lint commands beyond formatting. The dev environment uses dir
 
 **Key modules:**
 
-- `lua/vitesse/colorscheme.lua` — Singleton color store. Holds 4 palette tables (`dark`, `dark-soft`, `light`, `light-soft`), each with 30 semantic color keys (hex). `refresh()` resolves which palette to use and populates the module table. Some palette entries use 9-char hex (`#RRGGBBAA`) — `apply_palette()` alpha-blends these against the background via `utils.mix()` at load time. All other modules require this and read colors from it.
+- `lua/vitesse/colorscheme.lua` — Singleton color store. Holds 5 palette tables (`dark`, `dark-soft`, `black`, `light`, `light-soft`). `refresh()` resolves which palette to use and populates the module table. Some palette entries use 9-char hex (`#RRGGBBAA`) — `apply_palette()` alpha-blends these against the background via `utils.mix()` at load time. All other modules require this and read colors from it.
 
 - `lua/vitesse/init.lua` — Main module. `theme.setup(values)` merges user config and calls `colorscheme.refresh()`. `theme.colorscheme()` is the `:colorscheme` entry point. Contains all base highlight groups in `set_groups()` (tree-sitter `@` captures, LSP semantic tokens, diagnostics, UI groups) plus plugin integrations (indent-blankline, nvim-notify, render-markdown, lspsaga).
 
-- `lua/vitesse/config.lua` — Default config table with `setmetatable` for user value overlay. Keys: `theme`, `transparent`, `italics` (comments/keywords/strings/functions/variables), `overrides`.
+- `lua/vitesse/config.lua` — Default config table with `setmetatable` for user value overlay. Includes theme selection, style controls, callbacks, overrides, and integration switches.
 
 - `lua/vitesse/utils.lua` — `mix(fg, bg, alpha)` for alpha blending, `shade(color, value, base)` for light/dark-aware shading.
 
@@ -34,9 +35,9 @@ No build, test, or lint commands beyond formatting. The dev environment uses dir
 
 - `lua/lualine/themes/vitesse.lua` — Standalone lualine theme (discovered by path convention).
 
-- `after/queries/` — Treesitter query extensions for Elixir, JavaScript, TypeScript.
+- `after/queries/` — Treesitter query extensions for 15 languages.
 
-**Color resolution:** `resolve_theme()` checks `config.theme` (`'auto'`/`'dark'`/`'dark-soft'`/`'light'`/`'light-soft'`), falls back to `vim.o.background`.
+**Color resolution:** `resolve_theme()` checks `config.theme` (`'auto'`/`'dark'`/`'dark-soft'`/`'black'`/`'light'`/`'light-soft'`), then falls back to `vim.o.background`.
 
 **User overrides:** `config.overrides` (table or function returning table) is merged last via `vim.tbl_extend('force', ...)`, allowing any highlight group to be overridden.
 

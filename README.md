@@ -1,10 +1,10 @@
 # Vitesse Neovim Theme
 
-A Neovim colorscheme port of [antfu/vscode-theme-vitesse](https://github.com/antfu/vscode-theme-vitesse), featuring a green/teal-accented palette with 4 variants.
+A Neovim colorscheme port of [antfu/vscode-theme-vitesse](https://github.com/antfu/vscode-theme-vitesse), featuring a green/teal-accented palette with 5 variants.
 
 ## Features
 
-- 4 theme variants: `dark`, `dark-soft`, `light`, `light-soft`
+- 5 theme variants: `dark`, `dark-soft`, `black`, `light`, `light-soft`
 - 400+ highlight groups covering core Neovim UI, Treesitter, LSP semantic tokens, and diagnostics
 - 24+ plugin integrations (telescope, gitsigns, neo-tree, nvim-cmp, which-key, trouble, noice, flash, nvim-notify, render-markdown, indent-blankline, lspsaga, lazy.nvim, mason.nvim, dashboard-nvim, oil.nvim, nvim-dap, mini.nvim, fidget.nvim, nvim-navic, vim-illuminate, hop/leap, copilot, aerial.nvim, snacks.nvim)
 - Terminal colors (16 ANSI colors)
@@ -13,7 +13,7 @@ A Neovim colorscheme port of [antfu/vscode-theme-vitesse](https://github.com/ant
 
 ## Requirements
 
-- Neovim 0.8+
+- Neovim 0.9+
 
 ## Installation
 
@@ -21,7 +21,7 @@ A Neovim colorscheme port of [antfu/vscode-theme-vitesse](https://github.com/ant
 
 ```lua
 {
-  'vitesse/vitesse.nvim',
+  'qshan-li/neovim-theme-vitesse',
   lazy = false,
   priority = 1000,
   config = function()
@@ -37,7 +37,7 @@ A Neovim colorscheme port of [antfu/vscode-theme-vitesse](https://github.com/ant
 
 ```lua
 use {
-  'vitesse/vitesse.nvim',
+  'qshan-li/neovim-theme-vitesse',
   config = function()
     require('vitesse').setup({})
     vim.cmd.colorscheme 'vitesse'
@@ -51,14 +51,14 @@ All keys are optional. The following shows every available option with its defau
 
 ```lua
 require('vitesse').setup({
-  theme = 'auto',           -- 'auto' | 'dark' | 'dark-soft' | 'light' | 'light-soft'
+  theme = 'auto',           -- 'auto' | 'dark' | 'dark-soft' | 'black' | 'light' | 'light-soft'
   transparent = false,      -- enable transparent background
-  dim_inactive = false,     -- dim inactive windows
+  dim_inactive = false,     -- false | true | number between 0 and 1
   terminal_colors = true,   -- set terminal colors
-  no_italic = false,        -- disable all italics
-  no_bold = false,          -- disable all bold
-  no_underline = false,     -- disable all underlines
-  no_undercurl = false,     -- disable all undercurls
+  no_italic = false,        -- disable generated italics
+  no_bold = false,          -- disable generated bold styles
+  no_underline = false,     -- disable generated underlines
+  no_undercurl = false,     -- disable generated undercurls
 
   italics = {               -- per-category italic control
     comments = true,
@@ -70,8 +70,8 @@ require('vitesse').setup({
   },
 
   styles = {                -- per-category style control
-    comments = { italic = true },
-    keywords = { italic = true },
+    comments = {},
+    keywords = {},
     functions = {},
     strings = {},
     variables = {},
@@ -115,6 +115,11 @@ require('vitesse').setup({
 })
 ```
 
+Each `styles` entry accepts Neovim highlight attributes such as `italic`,
+`bold`, `underline`, and `undercurl`. Explicit `styles` values override the
+legacy `italics` table. `overrides` and `on_highlights` run last, so they can
+intentionally re-enable a style disabled by a global switch.
+
 ### Bufferline.nvim
 
 To use the theme with [bufferline.nvim](https://github.com/akinsho/bufferline.nvim):
@@ -131,7 +136,7 @@ The lualine theme is auto-discovered by path convention. No extra configuration 
 
 ## Palette
 
-The theme uses 30 semantic color keys:
+The theme uses 31 semantic color keys:
 
 | Key | Description |
 |-----|-------------|
@@ -222,10 +227,10 @@ local colors = theme.get_colors()
 1. Fork the repository
 2. Create a feature branch
 3. Format code with StyLua: `stylua .`
-4. Test all 4 variants load without errors
+4. Test all 5 variants load without errors
 5. Submit a pull request
 
-The dev environment uses [direnv](https://direnv.net/) + Nix. Entering the project directory activates the shell automatically. The root `init.lua` bootstraps lazy.nvim and loads the theme for live testing.
+The dev environment uses [direnv](https://direnv.net/) + Nix. Entering the project directory activates an isolated `NVIM_APPNAME=vitesse` shell. Run `nvim -u init.lua` to bootstrap lazy.nvim and load the theme for live testing.
 
 ## Acknowledgements
 

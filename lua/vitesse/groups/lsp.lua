@@ -1,6 +1,6 @@
 local M = {}
 
-function M.highlights(c, config, utils)
+function M.highlights(c, _config, utils)
   return {
     LspReferenceText = { bg = c.menuOptionBackground },
     LspReferenceRead = { bg = c.menuOptionBackground },

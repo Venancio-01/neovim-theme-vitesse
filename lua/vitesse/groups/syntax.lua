@@ -4,40 +4,48 @@ function M.highlights(c, config, utils)
   local resolve = utils.resolve_style
   local comment_style = resolve(config, 'comments')
   local keyword_style = resolve(config, 'keywords')
+  local function_style = resolve(config, 'functions')
   local string_style = resolve(config, 'strings')
   local number_style = resolve(config, 'numbers', { bold = true })
+  local boolean_style = resolve(config, 'booleans')
+  local type_style = resolve(config, 'types')
+  local operator_style = resolve(config, 'operators')
+  local property_style = resolve(config, 'properties')
+  local variable_style = resolve(config, 'variables')
 
   return {
-    Comment = { fg = c.commentText, italic = comment_style.italic },
+    Comment = vim.tbl_extend('force', { fg = c.commentText }, comment_style),
     Constant = { fg = c.syntaxConstant },
-    String = { fg = c.stringText, italic = string_style.italic },
+    String = vim.tbl_extend('force', { fg = c.stringText }, string_style),
     Character = { fg = c.stringText },
-    Number = {
-      fg = c.syntaxNumber,
-      bold = number_style.bold,
-    },
-    Boolean = { fg = c.syntaxFunction },
+    Number = vim.tbl_extend('force', { fg = c.syntaxNumber }, number_style),
+    Boolean = vim.tbl_extend('force', { fg = c.syntaxFunction }, boolean_style),
     Float = { link = 'Number' },
-    Identifier = { fg = c.mainText },
-    Function = { fg = c.syntaxKeyword },
-    Method = { fg = c.syntaxKeyword },
-    Property = { fg = c.syntaxFunction },
+    Identifier = vim.tbl_extend('force', { fg = c.mainText }, variable_style),
+    Function = vim.tbl_extend(
+      'force',
+      { fg = c.syntaxKeyword },
+      function_style
+    ),
+    Method = vim.tbl_extend('force', { fg = c.syntaxKeyword }, function_style),
+    Property = vim.tbl_extend(
+      'force',
+      { fg = c.syntaxFunction },
+      property_style
+    ),
     Field = { link = 'Property' },
-    Parameter = { fg = c.mainText },
+    Parameter = vim.tbl_extend('force', { fg = c.mainText }, variable_style),
     Statement = { fg = c.syntaxError },
     Conditional = { fg = c.syntaxError },
     Label = { fg = c.syntaxFunction },
-    Operator = { fg = c.syntaxError },
-    Keyword = {
-      link = 'Statement',
-      italic = keyword_style.italic,
-    },
+    Operator = vim.tbl_extend('force', { fg = c.syntaxError }, operator_style),
+    Keyword = vim.tbl_extend('force', { fg = c.syntaxError }, keyword_style),
     Exception = { fg = c.syntaxError },
     PreProc = { link = 'Keyword' },
     Define = { fg = c.syntaxKeyword },
     Macro = { link = 'Define' },
     PreCondit = { fg = c.syntaxError },
-    Type = { fg = c.syntaxType },
+    Type = vim.tbl_extend('force', { fg = c.syntaxType }, type_style),
     Struct = { link = 'Type' },
     Class = { link = 'Type' },
     Attribute = { link = 'Character' },

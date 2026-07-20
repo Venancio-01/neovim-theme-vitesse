@@ -1,5 +1,7 @@
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
+local project_root =
+  vim.fn.fnamemodify(debug.getinfo(1, 'S').source:sub(2), ':p:h')
 vim.opt.guicursor = 'a:blinkon6'
 vim.o.sw = 2
 vim.o.ts = 2
@@ -72,8 +74,12 @@ end
 vim.opt.rtp = vim.opt.rtp ^ lazypath
 
 require('lazy').setup {
-  root = vim.fn.stdpath 'data' .. '/vitesse/lazy',
   spec = {
+    {
+      dir = project_root,
+      name = 'vitesse',
+      lazy = false,
+    },
     {
       'stevearc/oil.nvim',
       lazy = false,
@@ -235,35 +241,7 @@ require('lazy').setup {
           end,
         })
 
-        require('lspconfig').lua_ls.setup {
-          on_init = function(client)
-            local path = client.workspace_folders
-              and client.workspace_folders[1]
-              and client.workspace_folders[1].name
-            if not path then
-              client.config.settings =
-                vim.tbl_deep_extend('force', client.config.settings, {
-                  Lua = {
-                    runtime = {
-                      version = 'LuaJIT',
-                    },
-                    workspace = {
-                      checkThirdParty = false,
-                      library = {
-                        vim.env.VIMRUNTIME,
-                        '${3rd}/luv/library',
-                      },
-                    },
-                  },
-                })
-              client.notify(
-                vim.lsp.protocol.Methods.workspace_didChangeConfiguration,
-                { settings = client.config.settings }
-              )
-            end
-
-            return true
-          end,
+        vim.lsp.config('lua_ls', {
           settings = {
             Lua = {
               format = { enable = false },
@@ -274,12 +252,13 @@ require('lazy').setup {
               completion = { callSnippet = 'Replace' },
             },
           },
-        }
+        })
+        vim.lsp.enable 'lua_ls'
       end,
     },
     {
       'nvim-treesitter/nvim-treesitter',
-      version = false,
+      branch = 'master',
       build = ':TSUpdate',
       event = { 'BufReadPre', 'BufNewFile' },
       opts = {
@@ -328,7 +307,7 @@ require('lazy').setup {
   },
 }
 
-local theme = require 'vitesse/init'
+local theme = require 'vitesse'
 
 theme.setup {
   theme = 'dark',

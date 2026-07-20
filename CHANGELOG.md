@@ -24,8 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Palette deduplication: dark/dark-soft and light/light-soft now share base color tables
-- Compilation cache for faster subsequent loads
+- Minimum supported Neovim version is now 0.9
+- Compilation cache uses deterministic configuration and source invalidation
 
 ### Fixed
 - Version check now validates major version
 - `colorscheme()` returns success/failure status
+- `theme = 'auto'` now follows `vim.o.background` through `:colorscheme vitesse`
+- Global style switches and per-category styles now apply consistently
+- `dim_inactive` now lowers foreground/background contrast

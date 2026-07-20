@@ -1,5 +1,5 @@
 {
-  description = "Dats Neovim Colorscheme Template";
+  description = "Vitesse Neovim colorscheme development environment";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs";
@@ -13,6 +13,9 @@
       in {
         devShells.default = pkgs.mkShell {
           packages = [
+            pkgs.git
+            pkgs.neovim
+            pkgs.selene
             pkgs.stylua
             pkgs.lua-language-server
           ];
