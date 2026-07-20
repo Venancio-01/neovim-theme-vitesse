@@ -23,6 +23,21 @@ describe('vitesse colorscheme', function()
     assert.equals('@keyword', keyword_import.link)
   end)
 
+  it('maps modern treesitter captures to semantic groups', function()
+    require('vitesse').colorscheme()
+    local expected_links = {
+      ['@module'] = '@namespace',
+      ['@module.builtin'] = '@type.builtin',
+      ['@attribute.builtin'] = '@attribute',
+      ['@keyword.debug'] = '@debug',
+    }
+
+    for capture, target in pairs(expected_links) do
+      local highlight = vim.api.nvim_get_hl(0, { name = capture, link = true })
+      assert.equals(target, highlight.link)
+    end
+  end)
+
   it('get_colors returns non-empty table', function()
     local colors = require('vitesse').get_colors()
     assert.is_table(colors)
