@@ -75,6 +75,7 @@ function M.highlights(c, config, utils)
     ['@type.builtin'] = { fg = c.syntaxBuiltin },
     ['@type.qualifier'] = { fg = c.syntaxFunction },
     ['@keyword'] = { link = 'Keyword' },
+    ['@keyword.import'] = { link = '@keyword' },
     ['@namespace'] = { fg = c.syntaxNamespace },
     ['@annotation'] = { fg = c.syntaxDecorator },
     ['@debug'] = { fg = c.specialKeyword },

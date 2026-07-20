@@ -16,6 +16,13 @@ describe('vitesse colorscheme', function()
     assert.equals('vitesse', vim.g.colors_name)
   end)
 
+  it('highlights import and export keywords', function()
+    require('vitesse').colorscheme()
+    local keyword_import =
+      vim.api.nvim_get_hl(0, { name = '@keyword.import', link = true })
+    assert.equals('@keyword', keyword_import.link)
+  end)
+
   it('get_colors returns non-empty table', function()
     local colors = require('vitesse').get_colors()
     assert.is_table(colors)
