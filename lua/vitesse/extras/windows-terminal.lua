@@ -1,6 +1,7 @@
 local M = {}
 
 function M.template(c, variant)
+  local a = c.ansi
   return string.format(
     [[{
   "name": "Vitesse %s",
@@ -29,23 +30,23 @@ function M.template(c, variant)
     c.editorBackground,
     c.mainText,
     c.mainText,
-    c.syntaxFunction,
-    c.editorBackground,
-    c.syntaxError,
-    c.successText,
-    c.warningEmphasis,
-    c.syntaxFunction,
-    c.syntaxKeyword,
-    c.linkText,
-    c.mainText,
-    c.inactiveText,
-    c.errorText,
-    c.stringText,
-    c.warningText,
-    c.syntaxOperator,
-    c.syntaxError,
-    c.stringText,
-    c.commentText
+    c.selectionBackground,
+    a.black,
+    a.red,
+    a.green,
+    a.yellow,
+    a.blue,
+    a.magenta,
+    a.cyan,
+    a.white,
+    a.brightBlack,
+    a.brightRed,
+    a.brightGreen,
+    a.brightYellow,
+    a.brightBlue,
+    a.brightMagenta,
+    a.brightCyan,
+    a.brightWhite
   )
 end
 

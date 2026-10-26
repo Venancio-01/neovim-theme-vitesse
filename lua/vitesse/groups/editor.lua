@@ -2,10 +2,8 @@ local M = {}
 
 function M.highlights(c, config, utils)
   local bg = c.transparentBg or c.editorBackground
-  local diff_add_bg = utils.mix(c.successText, c.editorBackground, 0.18)
-  local diff_delete_bg = utils.mix(c.syntaxError, c.editorBackground, 0.18)
-  local diff_change_bg = utils.mix(c.syntaxFunction, c.editorBackground, 0.18)
-  local diff_text_bg = utils.mix(c.syntaxFunction, c.editorBackground, 0.30)
+  local diff_change_bg = utils.mix(c.blue, c.editorBackground, 0.18)
+  local diff_text_bg = utils.mix(c.blue, c.editorBackground, 0.30)
 
   return {
     Normal = { fg = c.mainText, bg = bg },
@@ -20,10 +18,21 @@ function M.highlights(c, config, utils)
     CursorLine = { bg = c.popupBackground },
     CursorColumn = { link = 'CursorLine' },
     Directory = { fg = c.syntaxFunction },
-    DiffAdd = { bg = diff_add_bg, fg = c.successText },
-    DiffChange = { bg = diff_change_bg, fg = c.syntaxFunction },
-    DiffDelete = { bg = diff_delete_bg, fg = c.syntaxError },
-    DiffText = { bg = diff_text_bg, fg = c.syntaxFunction },
+    DiffAdd = { bg = c.diffInsertedBackground, fg = c.successText },
+    DiffChange = { bg = diff_change_bg, fg = c.blue },
+    DiffDelete = { bg = c.diffRemovedBackground, fg = c.syntaxError },
+    DiffText = { bg = diff_text_bg, fg = c.blue },
+    Added = { fg = c.successText },
+    Changed = { fg = c.blue },
+    Removed = { fg = c.syntaxError },
+    diffAdded = { link = 'DiffAdd' },
+    diffRemoved = { link = 'DiffDelete' },
+    diffChanged = { link = 'DiffChange' },
+    diffLine = { fg = c.commentText },
+    diffFile = { fg = c.blue },
+    diffIndexLine = { fg = c.syntaxKeyword },
+    diffNewFile = { fg = c.successText },
+    diffOldFile = { fg = c.syntaxError },
     EndOfBuffer = { fg = c.syntaxKeyword },
     TermCursor = { link = 'Cursor' },
     TermCursorNC = { link = 'Cursor' },
@@ -33,13 +42,14 @@ function M.highlights(c, config, utils)
     SignColumn = { link = 'Normal' },
     Folded = { fg = c.mainText, bg = c.popupBackground },
     FoldColumn = { link = 'SignColumn' },
-    IncSearch = {
-      bg = utils.mix(c.syntaxFunction, c.editorBackground, 0.30),
-      fg = c.editorBackground,
-    },
+    IncSearch = { bg = c.searchBackground },
     Substitute = { link = 'IncSearch' },
-    CursorLineNr = { fg = c.commentText },
-    MatchParen = { fg = c.syntaxError, bg = bg },
+    CursorLineNr = { fg = c.emphasisText },
+    CursorLineFold = { fg = c.emphasisText },
+    CursorLineSign = { fg = c.emphasisText },
+    LineNrAbove = { fg = c.lineNumberText },
+    LineNrBelow = { fg = c.lineNumberText },
+    MatchParen = { bg = c.matchParenBackground },
     ModeMsg = { link = 'Normal' },
     MsgArea = { link = 'Normal' },
     MoreMsg = { fg = c.syntaxFunction },
@@ -63,8 +73,18 @@ function M.highlights(c, config, utils)
         bg = bg,
       }
     end)(),
-    Pmenu = { link = 'NormalFloat' },
+    Pmenu = { fg = c.mainText, bg = c.popupBackground },
     PmenuSel = { bg = c.menuOptionBackground },
+    PmenuMatch = { fg = c.syntaxKeyword, bold = not config.no_bold },
+    PmenuMatchSel = {
+      fg = c.syntaxKeyword,
+      bg = c.menuOptionBackground,
+      bold = not config.no_bold,
+    },
+    PmenuKind = { fg = c.syntaxFunction },
+    PmenuKindSel = { fg = c.syntaxFunction, bg = c.menuOptionBackground },
+    PmenuExtra = { fg = c.inactiveText },
+    PmenuExtraSel = { fg = c.inactiveText, bg = c.menuOptionBackground },
     PmenuSbar = {
       bg = utils.shade(c.syntaxFunction, 0.5, c.editorBackground),
     },
@@ -74,18 +94,15 @@ function M.highlights(c, config, utils)
     SpecialKey = { fg = c.syntaxOperator },
     StatusLine = { fg = c.mainText, bg = bg },
     StatusLineNC = { fg = c.inactiveText, bg = c.sidebarBackground },
+    StatusLineTerm = { link = 'StatusLine' },
+    StatusLineTermNC = { link = 'StatusLineNC' },
     WinBar = { fg = c.selectedText, bg = bg },
     WinBarNC = { fg = c.inactiveText, bg = bg },
     TabLine = { bg = c.sidebarBackground, fg = c.inactiveText },
     TabLineFill = { link = 'TabLine' },
     TabLineSel = { bg = c.editorBackground, fg = c.emphasisText },
-    Search = {
-      bg = utils.shade(c.stringText, 0.40, c.editorBackground),
-    },
-    CurSearch = {
-      bg = utils.mix(c.syntaxFunction, c.editorBackground, 0.30),
-      fg = c.editorBackground,
-    },
+    Search = { bg = c.searchHighlightBackground },
+    CurSearch = { bg = c.searchBackground },
     SpellBad = {
       undercurl = not config.no_undercurl,
       underline = config.no_undercurl and not config.no_underline or nil,
@@ -107,14 +124,15 @@ function M.highlights(c, config, utils)
       sp = c.warningText,
     },
     Title = { fg = c.syntaxFunction },
-    Visual = {
-      bg = utils.shade(c.syntaxFunction, 0.40, c.editorBackground),
-    },
-    VisualNOS = { link = 'Visual' },
+    Visual = { bg = c.selectionBackground },
+    VisualNOS = { bg = c.selectionBackgroundInactive },
     WarningMsg = { fg = c.warningText },
     Whitespace = { fg = c.syntaxOperator },
     WildMenu = { bg = c.menuOptionBackground },
     MsgSeparator = { fg = c.windowBorder },
+    FloatFooter = { fg = c.inactiveText, bg = c.floatingWindowBackground },
+    Terminal = { link = 'Normal' },
+    ComplMatchIns = { link = 'Search' },
     RedrawDebugClear = { bg = c.warningEmphasis },
     RedrawDebugComposed = { bg = c.successText },
     RedrawDebugRecompose = { bg = c.syntaxError },

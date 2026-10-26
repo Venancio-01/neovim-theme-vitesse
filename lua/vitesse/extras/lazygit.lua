@@ -21,10 +21,10 @@ gui:
       - "%s"
 ]],
     variant,
-    c.syntaxFunction,
+    c.linkText,
     c.inactiveText,
     c.warningText,
-    c.syntaxFunction,
+    c.menuOptionBackground,
     c.syntaxKeyword,
     c.editorBackground
   )

@@ -18,12 +18,14 @@ Vitesse is a pure Lua Neovim colorscheme implementing the Vitesse palette
 (green/teal-accented). It is a port of antfu/vscode-theme-vitesse.
 
 Five variants are available: `dark`, `dark-soft`, `black`, `light`,
-`light-soft`.
+`light-soft`. Each variant has a direct entry: |:colorscheme| `vitesse`,
+`vitesse-dark`, `vitesse-dark-soft`, `vitesse-black`, `vitesse-light`, or
+`vitesse-light-soft`.
 
 The theme provides 400+ highlight groups covering core Neovim UI, Treesitter,
-LSP semantic tokens, and diagnostics. It includes 24+ plugin integrations,
-terminal colors (16 ANSI colors), a lualine theme, and treesitter query
-extensions for 15 languages.
+LSP semantic tokens, and diagnostics. It includes 31+ plugin integrations,
+terminal colors (16 ANSI colors), 13 terminal/tool export templates for all
+5 variants, a lualine theme, and treesitter query extensions for 15 languages.
 
 ==============================================================================
 2. Requirements                                          *vitesse-requirements*
@@ -83,11 +85,11 @@ Configure via `require('vitesse').setup(values)`. All keys are optional.
   `no_undercurl`      boolean   `false`         Disable generated undercurls.
 
   `italics`           table     (see below)     Control italic usage.
-    `.comments`       boolean   `true`
-    `.keywords`       boolean   `true`
-    `.functions`      boolean   `true`
-    `.strings`        boolean   `true`
-    `.variables`      boolean   `true`
+    `.comments`       boolean   `false`
+    `.keywords`       boolean   `false`
+    `.functions`      boolean   `false`
+    `.strings`        boolean   `false`
+    `.variables`      boolean   `false`
     `.bufferline`     boolean   `false`
 
   `styles`            table     (see below)     Per-category style control.
@@ -105,6 +107,10 @@ Configure via `require('vitesse').setup(values)`. All keys are optional.
   Style entries accept Neovim highlight attributes. Explicit `styles` values
   override `italics`. `overrides` and `on_highlights` run last and may
   intentionally re-enable globally disabled styles.
+
+  The defaults follow VS Code: comments, keywords, functions, strings, and
+  variables are upright. Numbers are upright and not bold. Set `italics` or
+  `styles` explicitly to restore a style.
 
   `on_colors`         function  `nil`           Callback to modify palette.
                               Receives palette table, modify in-place.
@@ -150,6 +156,13 @@ Configure via `require('vitesse').setup(values)`. All keys are optional.
     `.copilot`        boolean
     `.aerial`         boolean
     `.snacks`         boolean
+    `.blink_cmp`      boolean
+    `.dropbar`        boolean
+    `.nvim_tree`      boolean
+    `.fzf_lua`        boolean
+    `.glance`         boolean
+    `.diffview`       boolean
+    `.rainbow_delimiters` boolean
 
 Bufferline integration is built-in (always active). To use it: >lua
   require('bufferline').setup({
@@ -163,42 +176,74 @@ to `'vitesse'`.
 ==============================================================================
 5. Palette                                                    *vitesse-palette*
 
-Each variant defines these 31 semantic color keys:
+Each variant resolves 55 color keys. Values follow the VS Code theme for
+dark and light. Some entries use 9-character hex (`#RRGGBBAA`) and are
+alpha-blended against the background at load time via `utils.mix()`.
 
+UI and editor:
   `editorBackground`           Editor background
   `sidebarBackground`          Sidebar background
   `popupBackground`            Popup menu background
   `floatingWindowBackground`   Floating window background
   `menuOptionBackground`       Selected menu option
   `mainText`                   Primary text
-  `emphasisText`               Emphasized text
+  `emphasisText`               Emphasized text, active line number
   `commandText`                Command text
   `inactiveText`               Inactive/disabled text
   `disabledText`               Very dim text
   `lineNumberText`             Line number gutter
   `selectedText`               Selected text
   `inactiveSelectionText`      Inactive selection text
+  `selectionBackground`        Visual selection background
+  `selectionBackgroundInactive` Inactive selection background
+  `searchBackground`           Current search match
+  `searchHighlightBackground`  Other search matches
+  `matchParenBackground`       Matched bracket background
   `windowBorder`               Window borders
   `focusedBorder`              Focused borders
   `emphasizedBorder`           Emphasized borders
-  `syntaxFunction`             Functions, green
-  `syntaxError`                Errors, red
-  `syntaxKeyword`              Keywords, teal
   `errorText`                  Error text
   `warningText`                Warning text
-  `linkText`                   Links, teal
+  `linkText`                   Links, Markdown primary accent
   `commentText`                Comments
   `stringText`                 Strings
   `successText`                Success indicators
   `warningEmphasis`            Warning emphasis, yellow
   `specialKeyword`             Special keywords, pink
-  `syntaxOperator`             Operators, gray
+  `syntaxOperator`             Operators, punctuation, inlay hints
   `foregroundEmphasis`         Foreground emphasis
   `terminalGray`               Terminal gray
-  `blue`                       Blue accent
+  `blue`                       Blue accent, information diagnostics
+  `diffInsertedBackground`     Inserted diff background
+  `diffRemovedBackground`      Removed diff background
 
-Some palette entries use 9-character hex (`#RRGGBBAA`) and are alpha-blended
-against the background at load time via `utils.mix()`.
+Syntax:
+  `syntaxFunction`             Functions, methods, green
+  `syntaxError`                Errors, operators, builtins, red
+  `syntaxKeyword`              Keywords, booleans, tags, teal
+  `syntaxVariable`             Variables, tag attributes, gold-brown
+  `syntaxNumber`               Numbers, cyan
+  `syntaxConstant`             Constants, enum members, orange-brown
+  `syntaxClass`                Classes, blue-purple
+  `syntaxInterface`            Interfaces and LSP type, cyan-blue
+  `syntaxType`                 Types, structs, enums, teal-green
+  `syntaxBuiltin`              Builtins, storage qualifiers, red
+  `syntaxProperty`             Properties, fields, keys, gold
+  `syntaxNamespace`            Namespaces, modules, pink
+  `syntaxDecorator`            Decorators, annotations, gray-pink
+  `syntaxRegex`                Regular expressions, orange-brown
+  `syntaxCyan`                 ANSI cyan accent
+  `syntaxMagenta`              ANSI magenta accent
+
+Terminal:
+  `terminalBlack`              ANSI black
+  `terminalWhite`              ANSI white
+  `terminalBrightBlack`        ANSI bright black
+  `terminalBrightWhite`        ANSI bright white
+
+Terminal red, green, yellow, blue, magenta, and cyan reuse `syntaxError`,
+`syntaxKeyword`, `warningEmphasis`, `blue`, `syntaxMagenta`, and
+`syntaxCyan`. Bright variants reuse the same six keys.
 
 ==============================================================================
 6. Integrations                                          *vitesse-integrations*
@@ -232,6 +277,16 @@ Toggleable integrations (via `config.integrations`, all enabled by default):
   - copilot.vim
   - aerial.nvim
   - snacks.nvim
+  - blink.cmp
+  - dropbar.nvim
+  - nvim-tree.lua
+  - fzf-lua
+  - glance.nvim
+  - diffview.nvim
+  - rainbow-delimiters.nvim
+
+tiny-inline-diagnostic is supported through the `Diagnostic*` groups. It has
+no separate toggle because the plugin derives its colors from those groups.
 
 ==============================================================================
 7. API                                                            *vitesse-api*

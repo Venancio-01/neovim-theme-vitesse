@@ -38,6 +38,17 @@ local dark_base = {
   syntaxRegex = '#c4704f',
   syntaxCyan = '#5eaab5',
   syntaxMagenta = '#d9739f',
+  selectionBackground = '#eeeeee18',
+  selectionBackgroundInactive = '#eeeeee10',
+  searchBackground = '#e6cc7722',
+  searchHighlightBackground = '#e6cc7744',
+  matchParenBackground = '#4d937520',
+  diffInsertedBackground = '#4d937550',
+  diffRemovedBackground = '#ab595950',
+  terminalBlack = '#393a34',
+  terminalWhite = '#dbd7ca',
+  terminalBrightBlack = '#777777',
+  terminalBrightWhite = '#ffffff',
 }
 
 local light_base = {
@@ -77,6 +88,17 @@ local light_base = {
   syntaxRegex = '#ab5e3f',
   syntaxCyan = '#2993a3',
   syntaxMagenta = '#a13865',
+  selectionBackground = '#22222218',
+  selectionBackgroundInactive = '#22222210',
+  searchBackground = '#e6cc7744',
+  searchHighlightBackground = '#e6cc7766',
+  matchParenBackground = '#1c6b4820',
+  diffInsertedBackground = '#1c6b4830',
+  diffRemovedBackground = '#ab595940',
+  terminalBlack = '#121212',
+  terminalWhite = '#dbd7ca',
+  terminalBrightBlack = '#aaaaaa',
+  terminalBrightWhite = '#dddddd',
 }
 
 local palettes = {
@@ -217,6 +239,20 @@ local function apply_palette(palette)
   colorscheme.syntaxRegex = premix(palette.syntaxRegex)
   colorscheme.syntaxCyan = premix(palette.syntaxCyan)
   colorscheme.syntaxMagenta = premix(palette.syntaxMagenta)
+
+  colorscheme.selectionBackground = premix(palette.selectionBackground)
+  colorscheme.selectionBackgroundInactive =
+    premix(palette.selectionBackgroundInactive)
+  colorscheme.searchBackground = premix(palette.searchBackground)
+  colorscheme.searchHighlightBackground =
+    premix(palette.searchHighlightBackground)
+  colorscheme.matchParenBackground = premix(palette.matchParenBackground)
+  colorscheme.diffInsertedBackground = premix(palette.diffInsertedBackground)
+  colorscheme.diffRemovedBackground = premix(palette.diffRemovedBackground)
+  colorscheme.terminalBlack = premix(palette.terminalBlack)
+  colorscheme.terminalWhite = premix(palette.terminalWhite)
+  colorscheme.terminalBrightBlack = premix(palette.terminalBrightBlack)
+  colorscheme.terminalBrightWhite = premix(palette.terminalBrightWhite)
 end
 
 function colorscheme.refresh()

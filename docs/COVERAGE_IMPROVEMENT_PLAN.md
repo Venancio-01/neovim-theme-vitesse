@@ -5,6 +5,30 @@
 
 ---
 
+## 实施状态（2026-10-26）
+
+本计划中的 P0/P1/P2 项已全部落地，并由 `tests/alignment_spec.lua` 断言
+dark/light 的实际颜色。下文的“现状”均指实施前状态。
+
+- 语义色板与 Treesitter/LSP 映射已对齐 VS Code。
+- `Visual`、搜索、括号匹配、诊断、InlayHint、Diff 背景已改用参考透明度。
+- 终端 ANSI 16 色已按 VS Code dark/light JSON 修正。
+- 13 个 extras 导出模板已同步同一 ANSI 映射，覆盖 5 个变体。
+- 默认斜体已关闭，`Number` 默认粗体已移除；显式 `styles` 仍可覆盖。
+- 新增 blink.cmp、dropbar.nvim、nvim-tree、fzf-lua、glance、diffview、
+  rainbow-delimiters 集成。
+- tiny-inline-diagnostic 直接复用 `Diagnostic*`，不重复定义高亮组。
+- 新增 `vitesse-dark-soft` 和 `vitesse-light-soft` colorscheme 入口。
+
+已知边界：
+
+- VS Code 的 titleBar、activityBar、sideBar、breadcrumb 等专属 UI 不映射。
+- `@type.qualifier` 对应 VS Code 的 `storage.*`，使用 `syntaxBuiltin`（红）。
+- `DiffChange` 没有 VS Code 单一对应色，使用蓝色 18% 混合背景。
+- Neovim 没有语义 token 的完整类型系统，LSP 仅映射常用 `@lsp.type.*`。
+
+---
+
 ## 总览
 
 | 优先级 | 项目 | 影响范围 | 预估工作量 |
@@ -21,7 +45,7 @@
 
 ## P0：补充缺失的语义色彩色板
 
-### 现状
+### 现状（实施前）
 
 VS Code 原版定义了 19 个语法语义色，当前 Neovim 调色板仅有 23 个共享键，缺失以下关键色：
 
@@ -121,21 +145,21 @@ syntaxRegex = '#ab5e3f',
 
 ### 验收标准
 
-- [ ] `dark` 变体下 `@variable` 显示为金棕色 (`#bd976a`)，非绿色
-- [ ] `@number` 显示为青色 (`#4C9A91`)，非前景色
-- [ ] `Constant` 显示为橙棕色 (`#c99076`)，非红色
-- [ ] `@type` 显示为青绿色 (`#5DA994`)，非青色
-- [ ] `@property` 显示为金黄色 (`#b8a965`)，非绿色
-- [ ] `@namespace` 显示为粉红色 (`#db889a`)，非青色
-- [ ] `@attribute` 显示为灰粉色 (`#bd8f8f`)
-- [ ] `light` 变体下所有对应颜色正确
-- [ ] 运行 `nvim --headless -c "colorscheme vitesse" -c "qa"` 无报错
+- [x] `dark` 变体下 `@variable` 显示为金棕色 (`#bd976a`)，非绿色
+- [x] `@number` 显示为青色 (`#4C9A91`)，非前景色
+- [x] `Constant` 显示为橙棕色 (`#c99076`)，非红色
+- [x] `@type` 显示为青绿色 (`#5DA994`)，非青色
+- [x] `@property` 显示为金黄色 (`#b8a965`)，非绿色
+- [x] `@namespace` 显示为粉红色 (`#db889a`)，非青色
+- [x] `@attribute` 显示为灰粉色 (`#bd8f8f`)
+- [x] `light` 变体下所有对应颜色正确
+- [x] 运行 `nvim --headless -c "colorscheme vitesse" -c "qa"` 无报错
 
 ---
 
 ## P0：修正语法高亮色彩映射
 
-### 现状
+### 现状（实施前）
 
 部分语法组的映射与 VS Code 原版存在语义偏差：
 
@@ -162,15 +186,15 @@ Regex = { fg = c.syntaxRegex },
 
 ### 验收标准
 
-- [ ] 括号 (`()`, `{}`, `[]`) 显示为灰色，非黄色
-- [ ] 正则表达式显示为橙棕色，非粉色
-- [ ] Markdown 引用块显示为青蓝色，非灰色
+- [x] 括号 (`()`, `{}`, `[]`) 显示为灰色，非黄色
+- [x] 正则表达式显示为橙棕色，非粉色
+- [x] Markdown 引用块显示为青蓝色，非灰色
 
 ---
 
 ## P1：新增 `black` 变体
 
-### 现状
+### 现状（实施前）
 
 VS Code 原版有 5 个变体，Neovim 缺少 `black`（纯黑背景）变体。
 
@@ -219,17 +243,17 @@ require('vitesse').colorscheme()
 
 ### 验收标准
 
-- [ ] `:colorscheme vitesse-black` 加载纯黑背景主题
-- [ ] 背景色为 `#000000`
-- [ ] 前景色透明度正确（略低于标准 dark）
-- [ ] 所有语法高亮颜色与 dark 变体一致（仅背景不同）
-- [ ] 4 个 extras 工具（alacritty、kitty 等）生成 black 变体输出
+- [x] `:colorscheme vitesse-black` 加载纯黑背景主题
+- [x] 背景色为 `#000000`
+- [x] 前景色透明度正确（略低于标准 dark）
+- [x] 所有语法高亮颜色与 dark 变体一致（仅背景不同）
+- [x] 4 个 extras 工具（alacritty、kitty 等）生成 black 变体输出
 
 ---
 
 ## P1：改进 Diff 高亮组
 
-### 现状
+### 现状（实施前）
 
 VS Code 原版的 diff 编辑器使用**背景色**标记变更区域，而当前 Neovim 实现仅使用前景色。
 
@@ -258,17 +282,17 @@ DiffText = { bg = diff_text_bg, fg = c.syntaxFunction },
 
 ### 验收标准
 
-- [ ] `DiffAdd` 区域有明显的绿色背景
-- [ ] `DiffDelete` 区域有明显的红色背景
-- [ ] `DiffChange` 区域有明显的蓝色背景
-- [ ] `DiffText`（实际变更行）比 `DiffChange` 背景更深
-- [ ] `transparent = true` 时 diff 背景仍可见（使用 mix 而非直接 bg）
+- [x] `DiffAdd` 区域有明显的绿色背景
+- [x] `DiffDelete` 区域有明显的红色背景
+- [x] `DiffChange` 区域有明显的蓝色背景
+- [x] `DiffText`（实际变更行）比 `DiffChange` 背景更深
+- [x] `transparent = true` 时 diff 背景仍可见（使用 mix 而非直接 bg）
 
 ---
 
 ## P1：补充 Diff/Markup 文本样式
 
-### 现状
+### 现状（实施前）
 
 VS Code 原版的 token colors 为 diff markup 定义了丰富的背景+前景组合，以及 Markdown 特定样式。当前 Neovim 的 `@diff.*` 和 `@markup.*` 组覆盖不完整。
 
@@ -290,16 +314,16 @@ VS Code 原版的 token colors 为 diff markup 定义了丰富的背景+前景�
 
 ### 验收标准
 
-- [ ] Git diff 的 `+` 行有浅绿色背景
-- [ ] Git diff 的 `-` 行有浅红色背景
-- [ ] Git diff 的修改行有浅蓝色背景
-- [ ] Markdown 链接有下划线
+- [x] Git diff 的 `+` 行有浅绿色背景
+- [x] Git diff 的 `-` 行有浅红色背景
+- [x] Git diff 的修改行有浅蓝色背景
+- [x] Markdown 链接有下划线
 
 ---
 
 ## P2：补充 Neovim UI 高亮组
 
-### 现状
+### 现状（实施前）
 
 以下 Neovim 有意义的 UI 高亮组尚未定义或可改进：
 
@@ -327,15 +351,15 @@ healthWarning = { fg = c.warningText },
 
 ### 验收标准
 
-- [ ] `:messages` 输出的分隔线颜色与窗口边框一致
-- [ ] `:checkhealth` 输出的成功/警告文字颜色正确
-- [ ] `:redrawdebug clear` 可见黄色闪烁
+- [x] `:messages` 输出的分隔线颜色与窗口边框一致
+- [x] `:checkhealth` 输出的成功/警告文字颜色正确
+- [x] `:redrawdebug clear` 可见黄色闪烁
 
 ---
 
 ## P2：修正终端颜色映射
 
-### 现状
+### 现状（实施前）
 
 当前终端颜色映射与 VS Code 原版存在差异：
 
@@ -374,11 +398,11 @@ vim.g.terminal_color_14 = colorscheme.syntaxCyan     -- BrightCyan
 
 ### 验收标准
 
-- [ ] 终端中 `echo -e "\e[34mBlue"` 显示为蓝色，非绿色
-- [ ] 终端中 `echo -e "\e[35mMagenta"` 显示为品红色，非青色
-- [ ] 终端中 `echo -e "\e[36mCyan"` 显示为青色
-- [ ] Bright 变体颜色与正常变体一致（仅更亮）
-- [ ] `light` 变体下终端颜色正确
+- [x] 终端中 `echo -e "\e[34mBlue"` 显示为蓝色，非绿色
+- [x] 终端中 `echo -e "\e[35mMagenta"` 显示为品红色，非青色
+- [x] 终端中 `echo -e "\e[36mCyan"` 显示为青色
+- [x] Bright 变体颜色与正常变体一致（仅更亮）
+- [x] `light` 变体下终端颜色正确
 
 ---
 

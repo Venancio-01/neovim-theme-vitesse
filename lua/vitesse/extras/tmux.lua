@@ -17,16 +17,16 @@ set -g clock-mode-colour "%s"
     variant,
     c.editorBackground,
     c.mainText,
-    c.syntaxFunction,
+    c.linkText,
     c.commentText,
-    c.syntaxFunction,
-    c.syntaxFunction,
+    c.linkText,
+    c.menuOptionBackground,
     c.mainText,
-    c.syntaxFunction,
+    c.linkText,
     c.inactiveText,
-    c.syntaxFunction,
+    c.linkText,
     c.inactiveText,
-    c.syntaxFunction
+    c.linkText
   )
 end
 

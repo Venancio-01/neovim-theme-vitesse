@@ -24,14 +24,14 @@ set -g fish_color_autosuggestion %s
     c.syntaxKeyword,
     c.stringText,
     c.syntaxOperator,
-    c.syntaxError,
+    c.syntaxOperator,
     c.syntaxError,
     c.mainText,
     c.commentText,
-    c.syntaxFunction,
-    c.syntaxFunction,
+    c.selectionBackground,
+    c.searchHighlightBackground,
     c.syntaxError,
-    c.syntaxKeyword,
+    c.stringText,
     c.inactiveText
   )
 end

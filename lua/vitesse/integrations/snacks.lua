@@ -29,7 +29,7 @@ function M.highlights()
     SnacksPickerTitle = { fg = colorscheme.syntaxFunction, bold = true },
     SnacksScratchDesc = { fg = colorscheme.commentText },
     SnacksScratchFile = { fg = colorscheme.mainText },
-    SnacksNotifierInfo = { fg = colorscheme.syntaxFunction },
+    SnacksNotifierInfo = { fg = colorscheme.blue },
     SnacksNotifierWarn = { fg = colorscheme.warningText },
     SnacksNotifierError = { fg = colorscheme.syntaxError },
     SnacksNotifierDebug = { fg = colorscheme.syntaxOperator },

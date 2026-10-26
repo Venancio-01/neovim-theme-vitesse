@@ -97,31 +97,31 @@ function M.highlights(config)
       bg = colorscheme.editorBackground,
     },
 
-    info = { fg = colorscheme.syntaxFunction, bg = bg },
-    info_visible = { fg = colorscheme.syntaxFunction, bg = bg },
+    info = { fg = colorscheme.blue, bg = bg },
+    info_visible = { fg = colorscheme.blue, bg = bg },
     info_selected = {
-      fg = colorscheme.syntaxFunction,
+      fg = colorscheme.blue,
       bg = colorscheme.editorBackground,
       italic = config.italics.bufferline or false,
     },
-    info_diagnostic = { fg = colorscheme.syntaxFunction, bg = bg },
-    info_diagnostic_visible = { fg = colorscheme.syntaxFunction, bg = bg },
+    info_diagnostic = { fg = colorscheme.blue, bg = bg },
+    info_diagnostic_visible = { fg = colorscheme.blue, bg = bg },
     info_diagnostic_selected = {
-      fg = colorscheme.syntaxFunction,
+      fg = colorscheme.blue,
       bg = colorscheme.editorBackground,
     },
 
-    hint = { fg = colorscheme.successText, bg = bg },
-    hint_visible = { fg = colorscheme.successText, bg = bg },
+    hint = { fg = colorscheme.syntaxKeyword, bg = bg },
+    hint_visible = { fg = colorscheme.syntaxKeyword, bg = bg },
     hint_selected = {
-      fg = colorscheme.successText,
+      fg = colorscheme.syntaxKeyword,
       bg = colorscheme.editorBackground,
       italic = config.italics.bufferline or false,
     },
-    hint_diagnostic = { fg = colorscheme.successText, bg = bg },
-    hint_diagnostic_visible = { fg = colorscheme.successText, bg = bg },
+    hint_diagnostic = { fg = colorscheme.syntaxKeyword, bg = bg },
+    hint_diagnostic_visible = { fg = colorscheme.syntaxKeyword, bg = bg },
     hint_diagnostic_selected = {
-      fg = colorscheme.successText,
+      fg = colorscheme.syntaxKeyword,
       bg = colorscheme.editorBackground,
     },
 

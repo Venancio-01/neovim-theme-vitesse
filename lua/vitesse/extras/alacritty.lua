@@ -1,6 +1,7 @@
 local M = {}
 
 function M.template(c, variant)
+  local a = c.ansi
   return string.format(
     [[# Vitesse %s for Alacritty
 [colors.primary]
@@ -36,22 +37,22 @@ white = "%s"
     c.mainText,
     c.editorBackground,
     c.mainText,
-    c.editorBackground,
-    c.syntaxError,
-    c.successText,
-    c.warningEmphasis,
-    c.syntaxFunction,
-    c.syntaxKeyword,
-    c.linkText,
-    c.mainText,
-    c.inactiveText,
-    c.errorText,
-    c.stringText,
-    c.warningText,
-    c.syntaxOperator,
-    c.syntaxError,
-    c.stringText,
-    c.commentText
+    a.black,
+    a.red,
+    a.green,
+    a.yellow,
+    a.blue,
+    a.magenta,
+    a.cyan,
+    a.white,
+    a.brightBlack,
+    a.brightRed,
+    a.brightGreen,
+    a.brightYellow,
+    a.brightBlue,
+    a.brightMagenta,
+    a.brightCyan,
+    a.brightWhite
   )
 end
 

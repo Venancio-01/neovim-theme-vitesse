@@ -8,20 +8,20 @@ function M.template(c, variant)
     '[colors]',
     'foreground = "' .. c.mainText .. '"',
     'background = "' .. c.editorBackground .. '"',
-    'selection-background = "' .. c.syntaxFunction .. '"',
+    'selection-background = "' .. c.selectionBackground .. '"',
   }
 
   local scopes = {
-    { name = 'Comment', scope = 'comment', fg = c.commentText, italic = true },
+    { name = 'Comment', scope = 'comment', fg = c.commentText },
     { name = 'String', scope = 'string', fg = c.stringText },
-    { name = 'Number', scope = 'constant.numeric', fg = c.foregroundEmphasis },
-    { name = 'Keyword', scope = 'keyword', fg = c.syntaxError },
+    { name = 'Number', scope = 'constant.numeric', fg = c.syntaxNumber },
+    { name = 'Keyword', scope = 'keyword', fg = c.syntaxKeyword },
     {
       name = 'Function',
       scope = 'entity.name.function',
-      fg = c.syntaxKeyword,
+      fg = c.syntaxFunction,
     },
-    { name = 'Type', scope = 'entity.name.type', fg = c.syntaxKeyword },
+    { name = 'Type', scope = 'entity.name.type', fg = c.syntaxType },
     { name = 'Operator', scope = 'keyword.operator', fg = c.syntaxError },
   }
 
@@ -30,11 +30,7 @@ function M.template(c, variant)
     table.insert(lines, '[[colors.scopes]]')
     table.insert(lines, 'name = "' .. s.name .. '"')
     table.insert(lines, 'scope = "' .. s.scope .. '"')
-    if s.italic then
-      table.insert(lines, 'style = { fg = "' .. s.fg .. '", italic = true }')
-    else
-      table.insert(lines, 'style = { fg = "' .. s.fg .. '" }')
-    end
+    table.insert(lines, 'style = { fg = "' .. s.fg .. '" }')
   end
 
   return table.concat(lines, '\n') .. '\n'

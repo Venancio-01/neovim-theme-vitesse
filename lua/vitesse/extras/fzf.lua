@@ -12,17 +12,17 @@ export FZF_DEFAULT_OPTS='
     variant,
     c.mainText,
     c.editorBackground,
-    c.syntaxFunction,
+    c.warningEmphasis,
     c.mainText,
-    c.syntaxFunction,
-    c.syntaxFunction,
+    c.menuOptionBackground,
+    c.warningEmphasis,
+    c.commentText,
     c.linkText,
-    c.syntaxKeyword,
-    c.warningText,
+    c.syntaxFunction,
     c.syntaxError,
     c.successText,
-    c.inactiveText,
-    c.commentText
+    c.windowBorder,
+    c.warningText
   )
 end
 

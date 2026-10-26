@@ -1,48 +1,42 @@
 local M = {}
 
 function M.highlights(c, config)
-  local underline_style = {
-    undercurl = not config.no_undercurl,
-    underline = config.no_undercurl and not config.no_underline or nil,
-  }
+  local function underline(color)
+    return {
+      fg = color,
+      sp = color,
+      undercurl = not config.no_undercurl,
+      underline = config.no_undercurl and not config.no_underline or nil,
+    }
+  end
 
   return {
-    DiagnosticError = { link = 'Error' },
-    DiagnosticWarn = { link = 'WarningMsg' },
-    DiagnosticInfo = { fg = c.syntaxFunction },
-    DiagnosticHint = { fg = c.warningEmphasis },
+    DiagnosticError = { fg = c.errorText },
+    DiagnosticWarn = { fg = c.warningText },
+    DiagnosticInfo = { fg = c.blue },
+    DiagnosticHint = { fg = c.syntaxKeyword },
+    DiagnosticOk = { fg = c.successText },
     DiagnosticVirtualTextError = { link = 'DiagnosticError' },
     DiagnosticVirtualTextWarn = { link = 'DiagnosticWarn' },
     DiagnosticVirtualTextInfo = { link = 'DiagnosticInfo' },
     DiagnosticVirtualTextHint = { link = 'DiagnosticHint' },
-    DiagnosticUnderlineError = vim.tbl_extend(
-      'force',
-      { link = 'DiagnosticError' },
-      underline_style
-    ),
-    DiagnosticUnderlineWarn = vim.tbl_extend(
-      'force',
-      { link = 'DiagnosticWarn' },
-      underline_style
-    ),
-    DiagnosticUnderlineInfo = vim.tbl_extend(
-      'force',
-      { link = 'DiagnosticInfo' },
-      underline_style
-    ),
-    DiagnosticUnderlineHint = vim.tbl_extend(
-      'force',
-      { link = 'DiagnosticHint' },
-      underline_style
-    ),
+    DiagnosticVirtualTextOk = { link = 'DiagnosticOk' },
+    DiagnosticUnderlineError = underline(c.errorText),
+    DiagnosticUnderlineWarn = underline(c.warningText),
+    DiagnosticUnderlineInfo = underline(c.blue),
+    DiagnosticUnderlineHint = underline(c.syntaxKeyword),
+    DiagnosticUnderlineOk = underline(c.successText),
     DiagnosticFloatingError = { link = 'DiagnosticError' },
     DiagnosticFloatingWarn = { link = 'DiagnosticWarn' },
     DiagnosticFloatingInfo = { link = 'DiagnosticInfo' },
     DiagnosticFloatingHint = { link = 'DiagnosticHint' },
-    DiagnosticSignError = { fg = c.syntaxError },
+    DiagnosticFloatingOk = { link = 'DiagnosticOk' },
+    DiagnosticSignError = { fg = c.errorText },
     DiagnosticSignWarn = { fg = c.warningText },
-    DiagnosticSignInfo = { fg = c.syntaxFunction },
-    DiagnosticSignHint = { fg = c.warningEmphasis },
+    DiagnosticSignInfo = { fg = c.blue },
+    DiagnosticSignHint = { fg = c.syntaxKeyword },
+    DiagnosticSignOk = { fg = c.successText },
+    DiagnosticUnnecessary = { fg = c.commentText },
     DiagnosticDeprecated = { strikethrough = true },
   }
 end

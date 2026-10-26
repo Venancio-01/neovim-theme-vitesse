@@ -5,8 +5,8 @@ local M = {}
 function M.highlights()
   return {
     NotifyBackground = { bg = colorscheme.floatingWindowBackground },
-    NotifyINFOIcon = { fg = colorscheme.syntaxFunction },
-    NotifyINFOTitle = { fg = colorscheme.syntaxFunction },
+    NotifyINFOIcon = { fg = colorscheme.blue },
+    NotifyINFOTitle = { fg = colorscheme.blue },
     NotifyINFOBody = { fg = colorscheme.mainText },
     NotifyWARNIcon = { fg = colorscheme.warningText },
     NotifyWARNTitle = { fg = colorscheme.warningText },

@@ -10,14 +10,19 @@ local syntax = require 'vitesse.groups.syntax'
 local treesitter = require 'vitesse.groups.treesitter'
 
 local aerial = require 'vitesse.integrations.aerial'
+local blink_cmp = require 'vitesse.integrations.blink-cmp'
 local bufferline = require 'vitesse.integrations.bufferline'
 local cmp = require 'vitesse.integrations.cmp'
 local copilot = require 'vitesse.integrations.copilot'
 local dap = require 'vitesse.integrations.dap'
 local dashboard = require 'vitesse.integrations.dashboard'
+local diffview = require 'vitesse.integrations.diffview'
+local dropbar = require 'vitesse.integrations.dropbar'
 local fidget = require 'vitesse.integrations.fidget'
 local flash = require 'vitesse.integrations.flash'
+local fzf_lua = require 'vitesse.integrations.fzf-lua'
 local gitsigns = require 'vitesse.integrations.gitsigns'
+local glance = require 'vitesse.integrations.glance'
 local hop = require 'vitesse.integrations.hop'
 local illuminate = require 'vitesse.integrations.illuminate'
 local indent_blankline = require 'vitesse.integrations.indent-blankline'
@@ -29,7 +34,9 @@ local navic = require 'vitesse.integrations.navic'
 local neo_tree = require 'vitesse.integrations.neo-tree'
 local noice = require 'vitesse.integrations.noice'
 local notify = require 'vitesse.integrations.notify'
+local nvim_tree = require 'vitesse.integrations.nvim-tree'
 local oil = require 'vitesse.integrations.oil'
+local rainbow_delimiters = require 'vitesse.integrations.rainbow-delimiters'
 local render_markdown = require 'vitesse.integrations.render-markdown'
 local snacks = require 'vitesse.integrations.snacks'
 local telescope = require 'vitesse.integrations.telescope'
@@ -65,22 +72,22 @@ local function deep_copy(t)
 end
 
 local function set_terminal_colors()
-  vim.g.terminal_color_0 = colorscheme.editorBackground
+  vim.g.terminal_color_0 = colorscheme.terminalBlack
   vim.g.terminal_color_1 = colorscheme.syntaxError
-  vim.g.terminal_color_2 = colorscheme.successText
+  vim.g.terminal_color_2 = colorscheme.syntaxKeyword
   vim.g.terminal_color_3 = colorscheme.warningEmphasis
   vim.g.terminal_color_4 = colorscheme.blue
   vim.g.terminal_color_5 = colorscheme.syntaxMagenta
   vim.g.terminal_color_6 = colorscheme.syntaxCyan
-  vim.g.terminal_color_7 = colorscheme.mainText
-  vim.g.terminal_color_8 = colorscheme.inactiveText
-  vim.g.terminal_color_9 = colorscheme.errorText
-  vim.g.terminal_color_10 = colorscheme.stringText
-  vim.g.terminal_color_11 = colorscheme.warningText
+  vim.g.terminal_color_7 = colorscheme.terminalWhite
+  vim.g.terminal_color_8 = colorscheme.terminalBrightBlack
+  vim.g.terminal_color_9 = colorscheme.syntaxError
+  vim.g.terminal_color_10 = colorscheme.syntaxKeyword
+  vim.g.terminal_color_11 = colorscheme.warningEmphasis
   vim.g.terminal_color_12 = colorscheme.blue
   vim.g.terminal_color_13 = colorscheme.syntaxMagenta
   vim.g.terminal_color_14 = colorscheme.syntaxCyan
-  vim.g.terminal_color_15 = colorscheme.commentText
+  vim.g.terminal_color_15 = colorscheme.terminalBrightWhite
   vim.g.terminal_color_background = colorscheme.editorBackground
   vim.g.terminal_color_foreground = colorscheme.mainText
 end
@@ -130,6 +137,13 @@ local function compute_groups()
     { name = 'copilot', mod = copilot },
     { name = 'aerial', mod = aerial },
     { name = 'snacks', mod = snacks },
+    { name = 'blink_cmp', mod = blink_cmp },
+    { name = 'dropbar', mod = dropbar },
+    { name = 'nvim_tree', mod = nvim_tree },
+    { name = 'fzf_lua', mod = fzf_lua },
+    { name = 'glance', mod = glance },
+    { name = 'diffview', mod = diffview },
+    { name = 'rainbow_delimiters', mod = rainbow_delimiters },
   }
   for _, integration in ipairs(integrations) do
     local integ_config = config.integrations

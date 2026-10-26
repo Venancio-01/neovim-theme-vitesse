@@ -28,7 +28,7 @@ function M.highlights()
     DapUIWatchesError = { fg = colorscheme.syntaxError },
     DapUIWatchesValue = { fg = colorscheme.mainText },
     DapUIScope = { fg = colorscheme.syntaxFunction, bold = true },
-    DapUIType = { fg = colorscheme.syntaxKeyword },
+    DapUIType = { fg = colorscheme.syntaxType },
     DapUIValue = { fg = colorscheme.mainText },
     DapUIModifiedValue = { fg = colorscheme.warningText },
     DapUIDecoration = { fg = colorscheme.syntaxOperator },
